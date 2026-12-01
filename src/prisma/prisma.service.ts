@@ -12,7 +12,7 @@ export class PrismaService extends PrismaClient {
     const senha = process.env.DB_USUARIO_SENHA;
     const banco = process.env.COBRANCA;
 
-    let databaseUrl = process.env.DATABASE_URL;
+    let databaseUrl = process.env.DATABASE_URL1;
 
     if (host && usuario && senha && banco) {
       databaseUrl =
