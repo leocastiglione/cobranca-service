@@ -1,4 +1,4 @@
-import { IsInt, IsNotEmpty, IsNumber,  IsPositive, } from "class-validator";
+import { IsInt, IsNotEmpty, IsNumber, IsOptional, IsPositive, } from "class-validator";
 
 
 export class CreateChargeDto {
@@ -8,19 +8,21 @@ export class CreateChargeDto {
     @IsPositive()
     reserva_id!: number;
 
-    @IsNotEmpty()    
-    @IsNumber({ maxDecimalPlaces:2})
+    @IsNotEmpty()
+    @IsNumber({ maxDecimalPlaces: 2 })
     cobranca_valor_base!: number;
 
-    
-    @IsNumber({ maxDecimalPlaces:2 })
-    cobranca_valor_adicional!: number;
+    @IsOptional()
+    @IsNumber({ maxDecimalPlaces: 2 })
+    cobranca_valor_adicional?: number;
 
-    @IsNumber({ maxDecimalPlaces:2 })    
-    cobranca_valor_desconto!: number;
+    @IsOptional()
+    @IsNumber({ maxDecimalPlaces: 2 })
+    cobranca_valor_desconto?: number;
 
-    @IsNotEmpty()
+    // O status é definido pelo serviço (0 = pendente); este campo é ignorado.
+    @IsOptional()
     @IsInt()
-    cobranca_status!: number;  
+    cobranca_status?: number;
 
 }

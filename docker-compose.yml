@@ -17,3 +17,6 @@ services:
     environment:
       NODE_ENV: production
       PORT: "7544"
+      RESERVA_URL: ${RESERVA_URL}
+      SERVICE_TOKEN: ${SERVICE_TOKEN}
+      CORS_ORIGINS: ${CORS_ORIGINS}

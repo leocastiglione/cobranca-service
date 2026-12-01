@@ -15,7 +15,7 @@ export class ChargeItensController {
     }
 
     @Get('cobranca/:id')
-    async buscaPorCobrancaId(@Param('id') id: number) {
+    async buscaPorCobrancaId(@Param('id', ParseIntPipe) id: number) {
         return this.charge_itens.buscaItensPorCobrancaId(id);
     }
 
