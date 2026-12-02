@@ -7,6 +7,7 @@ import { PaymentModule } from './payment/payment.module';
 import { ChargeModule } from './charge/charge.module';
 import { ChargeItensModule } from './charge_itens/charge_itens.module';
 import secretsConfig from './config/secrets.config.js';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -14,8 +15,9 @@ import secretsConfig from './config/secrets.config.js';
       isGlobal: true,
       cache: true,
       load:[secretsConfig],
-      validate: validateEnv,      
+      validate: validateEnv,
     }),
+    AuthModule,
     PrismaModule,
     HealthModule,
     PaymentModule,
