@@ -2,7 +2,11 @@ import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post } from 
 import { PaymentService } from './payment.service';
 import { CreatePaymentDto } from './create-payment.dto';
 import { UpdatePaymentDto } from './update-payment.dto';
+import { Papeis } from '../auth/decoradores';
+import { PAPEL } from '../auth/papeis';
 
+// Pagamentos são registrados pela equipe (admin ou funcionário).
+@Papeis(PAPEL.ADMIN, PAPEL.FUNCIONARIO)
 @Controller('payment')
 export class PaymentController {
     constructor (private readonly paymentService: PaymentService) {}

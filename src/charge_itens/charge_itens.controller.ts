@@ -2,7 +2,11 @@ import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post } from 
 import { ChargeItensService } from './charge_itens.service';
 import { CreateChargeItemDto } from './create-charge_itens.dto';
 import { UpdateChargeItemDto } from './update-charge_itens.dto';
+import { Papeis } from '../auth/decoradores';
+import { PAPEL } from '../auth/papeis';
 
+// Itens de cobrança são geridos pela equipe (admin ou funcionário).
+@Papeis(PAPEL.ADMIN, PAPEL.FUNCIONARIO)
 @Controller('charge-itens')
 export class ChargeItensController {
 

@@ -1,7 +1,10 @@
 import { Controller, Get, Logger, ServiceUnavailableException } from '@nestjs/common';
 
 import { PrismaService } from "../prisma/prisma.service";
+import { Publico } from '../auth/decoradores';
 
+// Sem login: usado para verificar se o serviço e o banco estão no ar.
+@Publico()
 @Controller('health')
 export class HealthController {
     private readonly logger = new Logger(HealthController.name);
