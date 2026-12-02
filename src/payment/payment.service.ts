@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreatePaymentDto } from './create-payment.dto';
-import { Prisma } from '../generated/prisma/browser';
+import { Prisma } from '../generated/prisma/client.js';
 import { UpdatePaymentDto } from './update-payment.dto';
 
 // Situação da cobrança: 0 pendente, 1 paga, 2 excluída.
@@ -205,7 +205,7 @@ export class PaymentService {
      * Tenta de novo em erros de rede ou 5xx. Se todas as tentativas falharem,
      * registra o erro: o reprocessamento ainda não está implementado.
      */
-    private async notificarReserva(reservaId: bigint, cobrancaId: bigint, valorPago: Prisma.Decimal) {
+    private async notificarReserva(reservaId: bigint, cobrancaId: bigint, valorPago: InstanceType<typeof Prisma.Decimal>) {
         const url = `${process.env.RESERVA_URL ?? 'http://localhost:7543'}/reservas/${reservaId}/pagamento-confirmado`;
         const corpo = JSON.stringify({
             cobranca_id: Number(cobrancaId),

@@ -5,9 +5,9 @@ import {
 
 class EnvironmentVariables {
     @IsString()
-    @IsNotEmpty({ message: 'DATABASE_URL e obrigatoria' })
-    @Matches(/^mysql:\/\//, { message: 'DATABASE_URL deve comecar com mysql://' })
-    DATABASE_URL!: string;
+    @IsNotEmpty({ message: 'DATABASE_URL1 e obrigatoria' })
+    @Matches(/^mysql:\/\//, { message: 'DATABASE_URL1 deve comecar com mysql://' })
+    DATABASE_URL1!: string;
 
     @IsString()
     @MinLength(32, { message: 'JWT_SECRET deve ter no minimo 32 caracteres' })
@@ -18,7 +18,7 @@ class EnvironmentVariables {
         message: 'JWT_EXPIRES_IN deve ser algo como 15m, 1h ou 7d',
     })
     JWT_EXPIRES_IN!: string;
-    
+
     @IsInt({ message: 'PORT deve ser um numero inteiro' })
     @Min(1)
     @Max(65535)
