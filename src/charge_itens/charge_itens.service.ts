@@ -88,10 +88,11 @@ export class ChargeItensService {
 
     async atualizarItemCobranca(id: number, dto: UpdateChargeItemDto) {
 
-        await this.buscarPorItensId(id);
-
-        const valor_unitario = new Prisma.Decimal(dto.item_cobranca_valor_unitario ?? 0);
-        const quantidade = new Prisma.Decimal(dto.item_cobranca_quantidade ?? 0);
+        
+        
+        const item = await this.buscarPorItensId(id);        
+        const valor_unitario = new Prisma.Decimal(dto.item_cobranca_valor_unitario ?? item.item_cobranca_valor_unitario ?? 0);
+        const quantidade = new Prisma.Decimal(dto.item_cobranca_quantidade ?? item.item_cobranca_quantidade ?? 0);
         const valor_total = valor_unitario.mul(quantidade);
 
         if (valor_total.isNegative()) {
