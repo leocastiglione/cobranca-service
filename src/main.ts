@@ -1,6 +1,7 @@
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
+import { DocumentBuilder, SwaggerModule} from '@nestjs/swagger';
 
 
 (BigInt.prototype as any).toJSON = function () {
@@ -10,6 +11,17 @@ import { NestFactory } from '@nestjs/core';
 async function bootstrap(): Promise<void> {
   const { AppModule } = await import('./app.module.js');
   const app = await NestFactory.create(AppModule);
+
+  const swaggerConfig = new DocumentBuilder()
+    .setTitle("API Cobrança-Service")
+    .setDescription("API para o serviço de cobrança do projeto RentCar")
+    .setVersion("1.0")
+    .addBearerAuth()
+    .addApiKey({ type: 'apiKey', name: 'X-Service-Token', in: 'header' }, 'service-token')
+    .build();
+
+  const document = SwaggerModule.createDocument(app, swaggerConfig);
+  SwaggerModule.setup('docs', app, document);
 
   // Em produção, defina CORS_ORIGINS com as origens do front, separadas por vírgula.
   // Sem a variável, qualquer origem é aceita.
