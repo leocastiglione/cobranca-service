@@ -81,7 +81,7 @@ export class ChargeItensController {
     atualizarItemCobranca(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateChargeItemDto) {
         return this.charge_itens.atualizarItemCobranca(id, dto);
     }
-
+ 
 
     @ApiOperation({
         summary: 'Exclui um item de cobrança',
